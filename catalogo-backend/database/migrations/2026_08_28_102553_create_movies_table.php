@@ -18,6 +18,7 @@ return new class extends Migration {
             $table->foreignId('category_id')->constrained('categories');
             $table->string('cover');
             $table->string('link');
+            $table->softDeletes(); 
             $table->timestamps();
         });
     }

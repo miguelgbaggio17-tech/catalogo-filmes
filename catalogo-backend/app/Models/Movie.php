@@ -18,6 +18,12 @@ class Movie extends Model
         'link',
         'user_id'
     ];
+    protected function casts(): array
+    {
+        return [
+            'year' => 'integer',
+        ];
+    }
     public function category()
     {
         return $this->belongsTo(Category::class);

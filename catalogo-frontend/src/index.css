@@ -1,3 +1,272 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+:root {
+  color: #f2efe9;
+  background: #0e0d10;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0e0d10;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.site-shell {
+  min-height: 100vh;
+  background: #0e0d10;
+}
+
+.site-header {
+  border-bottom: 1px solid #35333a;
+}
+
+.site-header-inner,
+.site-content > div {
+  width: min(1100px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.site-header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+}
+
+.site-logo,
+.simple-link {
+  color: #f2efe9;
+  text-decoration: none;
+}
+
+.site-logo {
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.site-logo span {
+  color: #c71e1e;
+}
+
+.simple-link,
+.primary-button {
+  border: 1px solid #c71e1e;
+  background: transparent;
+  color: #c71e1e;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.site-content {
+  padding: 32px 0;
+}
+
+.notice {
+  padding: 48px 0;
+  text-align: center;
+  color: #c5c1bb;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.movies-layout {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 24px;
+}
+
+.filters {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  border-right: 1px solid #35333a;
+  padding-right: 20px;
+}
+
+.filters label,
+.form-field {
+  display: grid;
+  gap: 7px;
+  color: #c5c1bb;
+}
+
+.filters select,
+.form-control {
+  width: 100%;
+  border: 1px solid #55515a;
+  background: #17161a;
+  color: #f2efe9;
+  padding: 8px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.catalog-card {
+  width: 100%;
+  height: 280px;
+  display: flex;
+  flex-direction: row;
+  border: 0;
+  padding: 0;
+  background: #17161a;
+  color: #f2efe9;
+  cursor: pointer;
+  text-align: left;
+  vertical-align: top;
+}
+
+.cover-image {
+  display: block;
+  width: 180px;
+  height: 280px;
+  flex: 0 0 180px;
+  object-fit: cover;
+}
+
+.catalog-card-overlay,
+.catalog-card-play,
+.catalog-card-topline {
+  display: none;
+}
+
+.catalog-card-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 12px;
+  background: #17161a;
+}
+
+.catalog-card-details h3,
+.catalog-card-details p {
+  margin: 0;
+}
+
+.catalog-card-details h3 {
+  font-size: 1rem;
+}
+
+.catalog-card-meta,
+.catalog-card-details p {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: #c5c1bb;
+}
+
+.catalog-card-meta {
+  display: flex;
+  gap: 7px;
+}
+
+.catalog-card-details p {
+  display: block;
+  line-height: 1.35;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+.catalog-card-author {
+  margin-top: auto !important;
+  color: #c71e1e;
+}
+
+.catalog-card-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.catalog-card-actions button {
+  border: 1px solid #55515a;
+  background: transparent;
+  color: #f2efe9;
+  padding: 5px 7px;
+  cursor: pointer;
+  font-size: 0.75rem;
+}
+
+.catalog-card-actions button:last-child {
+  border-color: #c71e1e;
+  color: #c71e1e;
+}
+
+.movie-form {
+  width: min(680px, 100%);
+  margin: 0 auto;
+}
+
+.movie-form > * {
+  margin-bottom: 18px;
+}
+
+.movie-form h1 {
+  margin: 4px 0 0;
+}
+
+.form-error {
+  border: 1px solid #b65a5a;
+  padding: 10px;
+  color: #f0b6b6;
+}
+
+.primary-button {
+  background: #c71e1e;
+  color: #0e0d10;
+}
+
+.primary-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+@media (max-width: 600px) {
+  .movies-layout,
+  .filters,
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .filters {
+    border-right: 0;
+    border-bottom: 1px solid #35333a;
+    padding: 0 0 16px;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .catalog-card {
+    height: auto;
+    flex-direction: column;
+  }
+
+  .cover-image {
+    width: 100%;
+    height: 260px;
+  }
+}

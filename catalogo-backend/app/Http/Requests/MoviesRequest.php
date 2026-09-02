@@ -12,7 +12,7 @@ class MoviesRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -22,12 +22,17 @@ class MoviesRequest extends FormRequest
      */
     public function rules(): array
     {
+        $coverRequired = $this->isMethod('post') ? 'required' : 'nullable';
+        $coverRules = $this->hasFile('cover')
+            ? [$coverRequired, 'image', 'max:5120']
+            : [$coverRequired, 'url', 'max:2048'];
+
         return [
-            'name' => 'required|unique:movies,title|string|max:255',
+            'name' => 'required|string|max:255',
             'synopsis' => 'required|string|max:5120',
             'year' => 'required|digits:4|integer|min:1888|max:' . now()->year,
             'category_id' => 'required|integer|exists:categories,id',
-            'cover' => 'required|image|max:5120',
+            'cover' => $coverRules,
             'link' => 'required|string|max:5120',
             'user_id' => 'required|integer|exists:users,id',
         ];
